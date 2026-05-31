@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ShelfCheck documentation
+    url: https://github.com/AndruQuiroga/ShelfCheck/blob/main/docs/README.md
+    about: Read the product, architecture, and integration docs before filing.

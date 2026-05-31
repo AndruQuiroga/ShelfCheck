@@ -39,7 +39,7 @@ The core question is:
 
 ```bash
 cp .env.example .env
-docker compose up --build
+make up        # docker compose -f docker-compose.dev.yml up --build
 ```
 
 ### Backend (local)
@@ -58,12 +58,32 @@ Open `android/` in Android Studio and run on a device or emulator.
 ### Useful Make targets
 
 ```bash
-make up        # start all services
-make down      # stop all services
-make test      # run backend tests
-make lint      # run ruff linter
-make migrate   # apply Alembic migrations
+make up           # start the dev stack
+make down         # stop the dev stack
+make check        # run all quality gates (format, lint, test, docs-lint, secret-scan)
+make test         # run backend + Android tests
+make lint         # lint + type-check backend + Android
+make backend-migrate  # apply Alembic migrations
 ```
+
+## Agent-native workspace
+
+ShelfCheck is set up as an **agent-native development workspace** so every coding agent —
+Copilot in VS Code, Copilot CLI, the GitHub coding agent, Claude Code, and others — follows
+the same product rules, architecture, and quality gates.
+
+- [AGENTS.md](AGENTS.md) — the cross-agent constitution (product rules, non-goals, workflow).
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) — Copilot-wide rules.
+- [.github/instructions/](.github/instructions/) — targeted rules for backend, Android, docs,
+  tests, and security.
+- [.github/agents/](.github/agents/) — specialized agents (planner, backend, Android, data
+  modeler, integration researcher, QA, security, release).
+- [.github/prompts/](.github/prompts/) — slash-command prompts (plan, implement, review, test,
+  debug CI, update docs, create issue).
+- [.github/skills/](.github/skills/) — reusable workflows with bundled scripts and examples.
+- [.github/hooks/](.github/hooks/) — deterministic guardrails (block dangerous commands,
+  secret scan, after-edit checks).
+- [.github/workflows/](.github/workflows/) — CI mirroring the local `make check` gates.
 
 ## Ownership States
 

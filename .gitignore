@@ -1,0 +1,46 @@
+# --- Secrets & environment ---------------------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+
+# --- Python / backend --------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+dist/
+build/
+
+# --- Android / Kotlin --------------------------------------------------------
+android/.gradle/
+android/build/
+android/app/build/
+android/**/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.keystore
+*.jks
+.kotlin/
+
+# --- Docker / data -----------------------------------------------------------
+*.pgdata/
+pgdata/
+redis-data/
+
+# --- Editors / OS ------------------------------------------------------------
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Keep shared VS Code config, ignore personal state
+.vscode/*.log

@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "check",
+      "type": "shell",
+      "command": "make check",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: test",
+      "type": "shell",
+      "command": "make backend-test",
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: serve",
+      "type": "shell",
+      "command": "make backend",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "android: test",
+      "type": "shell",
+      "command": "make android-test",
+      "problemMatcher": []
+    },
+    {
+      "label": "docs: lint",
+      "type": "shell",
+      "command": "make docs-lint",
+      "problemMatcher": []
+    },
+    {
+      "label": "secret-scan",
+      "type": "shell",
+      "command": "make secret-scan",
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: up",
+      "type": "shell",
+      "command": "make up",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

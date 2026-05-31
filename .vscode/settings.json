@@ -1,0 +1,38 @@
+{
+  "files.eol": "\n",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "davidanson.vscode-markdownlint",
+    "files.trimTrailingWhitespace": false
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.tabSize": 2
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["backend/tests"],
+  "search.exclude": {
+    "**/.venv": true,
+    "**/build": true,
+    "**/.gradle": true,
+    "**/__pycache__": true
+  },
+  "files.associations": {
+    "*.instructions.md": "markdown",
+    "*.prompt.md": "markdown",
+    "*.agent.md": "markdown"
+  },
+  "chat.promptFilesRecommendations": {
+    "plan-feature": true,
+    "implement-feature": true,
+    "review-pr": true
+  }
+}

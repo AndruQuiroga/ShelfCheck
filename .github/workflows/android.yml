@@ -1,0 +1,50 @@
+name: Android
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard — skip if android not scaffolded
+        id: guard
+        run: |
+          if [ -f android/settings.gradle.kts ] || [ -f android/settings.gradle ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "android/ not scaffolded yet; skipping."
+          fi
+
+      - name: Set up JDK
+        if: steps.guard.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        if: steps.guard.outputs.ready == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Lint and detekt
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: android
+        run: ./gradlew lint detekt
+
+      - name: Unit tests
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: android
+        run: ./gradlew test
+
+      - name: Assemble debug
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: android
+        run: ./gradlew assembleDebug
