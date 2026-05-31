@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": ".github/hooks/scripts/block-dangerous-commands.sh",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": ".github/hooks/scripts/after-edit-check.sh",
+        "timeout": 120
+      },
+      {
+        "type": "command",
+        "command": ".github/hooks/scripts/validate-no-secrets.sh",
+        "timeout": 30
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": ".github/hooks/scripts/summarize-changes.sh",
+        "timeout": 30
+      }
+    ]
+  }
+}
